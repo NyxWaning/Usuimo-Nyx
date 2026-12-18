@@ -765,7 +765,7 @@
     <div class="panel-layout">
       <aside class="panel-copy">
         <div class="kicker rise" style="--rd:.06s">Live Preview</div>
-        <div class="pc-head rise" style="--rd:.14s"><span class="pc-idx" id="pc-idx">01</span><span class="pc-total">/ 08</span></div>
+        <div class="pc-head rise" style="--rd:.14s"><span class="pc-idx" id="pc-idx">01</span><span class="pc-total">/ 09</span></div>
         <h2 class="pc-name rise" style="--rd:.22s" id="pc-name">战斗</h2>
         <div class="pc-tags rise" style="--rd:.3s" id="pc-tags"></div>
         <p class="pc-desc rise" id="pc-desc">免伤免控，清场照常掉落，一键点亮全图。</p>
@@ -799,7 +799,8 @@
                   <div class="pv-tab" data-page="res">数值</div>
                   <div class="pv-tab" data-page="char">状态</div>
                   <div class="pv-tab" data-page="move">移动</div>
-                  <div class="pv-tab" data-page="kk">日常</div>
+                  <div class="pv-tab" data-page="kk">妹妹</div>
+                  <div class="pv-tab" data-page="daily">日常</div>
                   <div class="pv-tab" data-page="sp">特别</div>
                   <div class="pv-tab" data-page="adv">高级</div>
                   <div class="pv-tab" data-page="log">日志</div>
@@ -872,7 +873,7 @@
                   </div>
 
                   <div class="pv-page" data-page="kk">
-                    <div class="pv-sec">日常</div>
+                    <div class="pv-sec">妹妹</div>
                     <div class="pv-row">
                       <input class="pv-in" placeholder="当前好感度 / 心数" readonly>
                       <div class="pv-btn">读取</div>
@@ -888,6 +889,18 @@
                     <div class="pv-row">
                       <select class="pv-sel"><option>厨艺技能</option><option>清空厨艺</option><option>满级厨艺</option></select>
                       <div class="pv-btn">应用</div>
+                    </div>
+                  </div>
+
+                  <div class="pv-page" data-page="daily">
+                    <div class="pv-sec">日常</div>
+                    <div class="pv-row">
+                      <div class="pv-btn">睡觉</div>
+                      <div class="pv-btn">休息</div>
+                    </div>
+                    <div class="pv-row">
+                      <select class="pv-sel"><option>选择菜品</option></select>
+                      <div class="pv-btn">制作</div>
                     </div>
                   </div>
 
@@ -948,7 +961,7 @@
                     </div>
                     <div class="pv-row">
                       <div class="pv-btn">检查更新</div>
-                      <div class="pv-stat" style="margin:0;flex:1 1 auto;text-align:left;padding:7px 2px;">辅助 v1.5.8</div>
+                      <div class="pv-stat" style="margin:0;flex:1 1 auto;text-align:left;padding:7px 2px;">辅助 v1.5.13</div>
                     </div>
                     <div class="pv-lootbox" id="pv-log-box">[SYS] 面板已就绪
 [NET] 通道正常
@@ -1020,6 +1033,20 @@
           <h3>自愈热更新</h3>
           <p>官方补丁照常安装，启动自动注册回辅助；日志常开，可导出排查。</p>
         </article>
+        <article class="feat-card" style="--fd:.76s">
+          <i class="fc-sheen" aria-hidden="true"></i>
+          <div class="fc-top"><span class="fc-no">07</span><span>INVENTORY</span></div>
+          <div class="fc-ico"><svg viewBox="0 0 24 24"><path d="M3 7.5h18v13H3z"/><path d="M8 7.5V5.5h8v2"/><path d="M8 13h8"/><path d="M8 16h5"/></svg></div>
+          <h3>全装收录</h3>
+          <p>全道具一键补满，装备武器尽数收入，已有自动跳过不重复。</p>
+        </article>
+        <article class="feat-card" style="--fd:.85s">
+          <i class="fc-sheen" aria-hidden="true"></i>
+          <div class="fc-top"><span class="fc-no">08</span><span>DAILY</span></div>
+          <div class="fc-ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3.5 2"/><path d="M19 4v5h-5"/></svg></div>
+          <h3>日常速通</h3>
+          <p>睡觉直跳夜晚，休息跳过一天；烹饪大师选菜自动备料，开火即做。</p>
+        </article>
       </div>
     </div>
   </section>
@@ -1075,7 +1102,7 @@
   var SCENES = [
     { id: 'sc-open',     name: '开场',   dur: 3600 },
     { id: 'sc-hero',     name: '主视觉', dur: 4600 },
-    { id: 'sc-panel',    name: '面板',   dur: 13400 },
+    { id: 'sc-panel',    name: '面板',   dur: 16500 },
     { id: 'sc-features', name: '亮点',   dur: 7600 },
     { id: 'sc-outro',    name: '加入',   dur: 7400 }
   ];
@@ -1089,8 +1116,10 @@
       desc: '等级经验随意拉满，主角状态实时读写。' },
     { page: 'move', name: '移动', tags: ['三档移速', '坐标书签', '地图传送'],
       desc: '走路带风，中文地图名直达任意角落。' },
-    { page: 'kk', name: '日常', tags: ['好感度', '心数', '厨艺'],
+    { page: 'kk', name: '妹妹', tags: ['好感度', '心数', '厨艺'],
       desc: '读取、修改、拉满，剧情节奏自己掌握。' },
+    { page: 'daily', name: '日常', tags: ['睡觉', '休息', '烹饪大师'],
+      desc: '跳过夜晚与整日，下厨自动备料，节奏全由你定。' },
     { page: 'sp', name: '特别', tags: ['单抽', '十连', '透视', '满成就', '全图鉴', '全CG'],
       desc: '扭蛋提前看稀有度，成就图鉴 CG 一键补全。' },
     { page: 'adv', name: '高级', tags: ['掉落权重', '呼吸摇晃', '特效精简', '变量开关'],
